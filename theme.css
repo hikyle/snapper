@@ -1,0 +1,12 @@
+:root, :root[data-snap-theme="rosepine"] {
+  --snap-bg: #191724; --snap-panel: #26233a; --snap-line: #403d52;
+  --snap-text: #e0def4; --snap-muted: #908caa; --snap-accent: #c4a7e7;
+}
+:root[data-snap-theme="catppuccin"] {
+  --snap-bg: #1e1e2e; --snap-panel: #313244; --snap-line: #45475a;
+  --snap-text: #cdd6f4; --snap-muted: #a6adc8; --snap-accent: #cba6f7;
+}
+:root[data-snap-theme="tokyonight"] {
+  --snap-bg: #1a1b26; --snap-panel: #292e42; --snap-line: #414868;
+  --snap-text: #c0caf5; --snap-muted: #a9b1d6; --snap-accent: #7aa2f7;
+}

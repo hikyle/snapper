@@ -1,0 +1,78 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="theme.css">
+<style>
+  :root { color-scheme: dark; scrollbar-color: var(--snap-line) var(--snap-bg); }
+  input::placeholder { color: var(--snap-muted); }
+  header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+  header h1 { margin: 0; }
+  select { font: inherit; padding: 4px; border-radius: 5px; border: 1px solid var(--snap-line); background: var(--snap-panel); color: inherit; }
+  body { width: 300px; margin: 0; padding: 16px; background: var(--snap-bg); color: var(--snap-text); font: 14px system-ui, sans-serif; }
+  h1 { font: 600 20px Georgia, serif; color: var(--snap-accent); margin: 0 0 12px; }
+  h2 { font-size: 14px; margin: 18px 0 8px; }
+  button { font: inherit; cursor: pointer; border-radius: 5px; border: 1px solid var(--snap-line); background: none; color: inherit; padding: 4px 10px; }
+  button:focus-visible, input:focus-visible { outline: 2px solid var(--snap-accent); outline-offset: 2px; }
+  #mode { width: 100%; padding: 10px; border-color: var(--snap-accent); }
+  #mode[aria-pressed="true"] { background: var(--snap-accent); color: var(--snap-bg); font-weight: 600; }
+  input { box-sizing: border-box; width: 100%; padding: 6px 8px; border-radius: 5px; border: 1px solid var(--snap-line); background: var(--snap-panel); color: inherit; }
+  ul { list-style: none; margin: 8px 0; padding: 0; max-height: 200px; overflow-y: auto; }
+  li { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 7px 0; border-bottom: 1px solid var(--snap-panel); }
+  li span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  p { color: var(--snap-muted); margin: 8px 0; }
+  #add, #addTag, #addCategory, #allow { display: flex; gap: 8px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .chips button { border-radius: 999px; background: var(--snap-panel); }
+  #allowMessage:empty, #allowList:empty { display: none; }
+</style>
+</head>
+<body>
+  <header>
+    <h1>Snapper</h1>
+    <select id="theme" aria-label="Theme">
+      <option value="rosepine">Rosé Pine</option>
+      <option value="catppuccin">Catppuccin</option>
+      <option value="tokyonight">Tokyo Night</option>
+    </select>
+  </header>
+  <button id="mode"></button>
+  <p>Shortcut: Alt+Shift+S</p>
+  <h2>Hidden tags</h2>
+  <form id="addTag">
+    <input id="tag" placeholder="Tag, such as vtuber" aria-label="Tag to hide" autocomplete="off" spellcheck="false">
+    <button>Hide</button>
+  </form>
+  <div id="tags" class="chips"></div>
+  <h2>Hidden categories</h2>
+  <form id="addCategory">
+    <input id="category" placeholder="Category, such as Just Chatting" aria-label="Category to hide" autocomplete="off">
+    <button>Hide</button>
+  </form>
+  <div id="categories" class="chips"></div>
+  <h2>Whitelist</h2>
+  <form id="allow">
+    <input id="allowName" placeholder="Name or Twitch link" aria-label="Channel to always show" autocomplete="off" spellcheck="false">
+    <button>Always show</button>
+  </form>
+  <p id="allowMessage" role="status"></p>
+  <ul id="allowList"></ul>
+  <h2>Hide a channel</h2>
+  <form id="add">
+    <input id="name" placeholder="Name or Twitch link" aria-label="Channel name or Twitch link" autocomplete="off" spellcheck="false">
+    <button>Hide</button>
+  </form>
+  <p id="message" role="status"></p>
+  <h2 id="count"></h2>
+  <input id="search" type="search" placeholder="Search hidden channels" aria-label="Search hidden channels">
+  <ul id="list"></ul>
+  <p id="empty"></p>
+  <button id="all">Show all again</button>
+  <h2>Import and export</h2>
+  <button id="export">Export list</button>
+  <button id="import">Import list</button>
+  <input id="file" type="file" accept=".json,application/json" hidden>
+  <p id="backupMessage" role="status"></p>
+  <script src="popup.js"></script>
+</body>
+</html>

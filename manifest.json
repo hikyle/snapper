@@ -1,0 +1,46 @@
+{
+  "manifest_version": 3,
+  "name": "Snapper: Hide Twitch Streams",
+  "version": "1.0",
+  "description": "Snap a stream out of existence.",
+  "permissions": [
+    "storage"
+  ],
+  "icons": {
+    "32": "icons/rosepine-32.png",
+    "128": "icons/rosepine-128.png"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "32": "icons/rosepine-32.png",
+      "128": "icons/rosepine-128.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "commands": {
+    "toggle-snap": {
+      "suggested_key": {
+        "default": "Alt+Shift+S"
+      },
+      "description": "Toggle snap mode"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://*.twitch.tv/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "css": [
+        "theme.css",
+        "content.css"
+      ],
+      "run_at": "document_start"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+[data-snapped] { display: none !important; }
+html.snap-mode article, html.snap-mode article *,
+html.snap-mode .side-nav-card, html.snap-mode .side-nav-card * { cursor: crosshair !important; }
+html.snap-mode article:hover { outline: 2px solid var(--snap-accent); outline-offset: 4px; }
+html.snap-mode body::after {
+  content: "Snap mode is on. Click a stream to erase its channel, or a tag or category to hide it. Press Esc to stop.";
+  position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+  background: var(--snap-bg); color: var(--snap-text); border: 1px solid var(--snap-accent); border-radius: 6px;
+  padding: 10px 16px; font-size: 14px; z-index: 2147483646; pointer-events: none;
+}
+.snap-dust { position: fixed; z-index: 2147483647; pointer-events: none; }
+.snap-going { opacity: 0; transition: opacity 1.6s ease-in; }
+.snap-going img, .snap-going video { visibility: hidden !important; }
+#snap-void {
+  position: fixed; inset: 0; z-index: 2147483645; background: var(--snap-bg); color: var(--snap-text);
+  display: flex; flex-direction: column; gap: 16px; align-items: center; justify-content: center;
+  font-size: 20px;
+}
+#snap-void button {
+  background: var(--snap-accent); color: var(--snap-bg); border: 0; border-radius: 4px; padding: 8px 14px; cursor: pointer;
+}
+.snap-notice {
+  position: fixed; bottom: 70px; left: 50%; transform: translateX(-50%);
+  background: var(--snap-accent); color: var(--snap-bg); border-radius: 6px; padding: 10px 16px;
+  font-size: 14px; z-index: 2147483646; pointer-events: none;
+}
+html.snap-mode :is(a[href*="/tags/"], a.tw-tag, button.tw-tag, a[href*="/directory/category/"]):hover {
+  outline: 2px solid var(--snap-accent); cursor: crosshair !important;
+}
